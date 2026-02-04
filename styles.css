@@ -1,0 +1,102 @@
+:root{
+  --bg: #f3f4f6;
+  --panel: #1f2937;
+  --button: #e5e7eb;
+  --accent: #10b981;
+  --text: #111827;
+  --op: #f97316;
+  --shadow: rgba(0,0,0,0.12);
+  font-synthesis: none;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,#e6eef8,#f7f9fc);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.page{width:100%;max-width:420px}
+
+.calculator{
+  background:linear-gradient(180deg,#ffffff, #f8fafc);
+  border-radius:12px;
+  box-shadow: 0 8px 24px var(--shadow);
+  overflow:hidden;
+  padding:18px;
+  border:1px solid rgba(16,24,40,0.06);
+}
+
+.display-wrap{
+  padding:8px;
+  background:var(--panel);
+  border-radius:8px;
+  margin-bottom:12px;
+}
+
+.display{
+  width:100%;
+  border:0;
+  outline:0;
+  font-size:2rem;
+  color:#fff;
+  background:transparent;
+  padding:10px 12px;
+  text-align:right;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+}
+
+.btn{
+  padding:14px;
+  font-size:1.1rem;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  background:var(--button);
+  box-shadow: 0 4px 8px rgba(16,24,40,0.06);
+  transition:transform .06s ease, box-shadow .06s ease, background .08s ease;
+  user-select:none;
+}
+
+.btn:active{ transform: translateY(1px) scale(0.998) }
+
+.btn.operator{ background:linear-gradient(180deg,#fff7ed,#fff3e0); color:var(--op) }
+.btn.function{ background:#f3f4f6 }
+.btn.equals{
+  background:linear-gradient(180deg,var(--accent), #059669);
+  color:white;
+  grid-column: span 1;
+}
+
+.btn.equals:hover{ filter:brightness(0.98) }
+
+.hint{
+  margin-top:12px;
+  font-size:0.9rem;
+  color: #374151;
+  text-align:center;
+}
+
+.visually-hidden{
+  position:absolute !important;
+  height:1px; width:1px;
+  overflow:hidden; clip:rect(1px,1px,1px,1px);
+  white-space:nowrap; border:0; padding:0; margin:-1px;
+}
+
+/* Responsive */
+@media (max-width:380px){
+  .display{ font-size:1.6rem }
+  .btn{ padding:12px; font-size:1rem }
+}
